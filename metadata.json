@@ -1,0 +1,6 @@
+{
+  "name": "SkillShare Hub",
+  "description": "Student skill-sharing and collaborative learning platform where college learners teach what they know, discover new skills, swap expertise, and build team projects together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

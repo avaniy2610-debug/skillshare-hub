@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --canvas: #f5f7ff;
+    --surface: #ffffff;
+    --surface-subtle: #edf1fc;
+    --border-hairline: #dce3f4;
+    --ink: #0f172a;
+    --ink-muted: #475569;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #e0eaff;
+    --accent-warm: #f97316;
+    --accent-violet: #7c3aed;
+    --accent-sage: #059669;
+  }
+
+  .dark {
+    --canvas: #090e1c;
+    --surface: #11192e;
+    --surface-subtle: #182342;
+    --border-hairline: #26355c;
+    --ink: #f8fafc;
+    --ink-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #3b82f6;
+    --accent-soft: #1a294d;
+    --accent-warm: #fb923c;
+    --accent-violet: #a78bfa;
+    --accent-sage: #34d399;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--canvas);
+    color: var(--ink);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.atelier-grid-bg {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.11), transparent 42%),
+    radial-gradient(circle at 86% 20%, rgba(124, 58, 237, 0.10), transparent 40%),
+    radial-gradient(circle at 52% 88%, rgba(249, 115, 22, 0.08), transparent 42%),
+    linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+
+.dark .atelier-grid-bg {
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(59, 130, 246, 0.18), transparent 44%),
+    radial-gradient(circle at 86% 20%, rgba(139, 92, 246, 0.16), transparent 42%),
+    radial-gradient(circle at 52% 88%, rgba(249, 115, 22, 0.12), transparent 44%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
